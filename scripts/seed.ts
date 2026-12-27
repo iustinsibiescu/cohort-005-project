@@ -2792,6 +2792,25 @@ This course is still in draft while the cluster examples are rewritten against t
 
   console.log("Created Liam's Refund Request.");
 
+  // ─── Liam's Bookmarks and Notes ───
+  // Enrolled in course 1, so /saved has something to show when signed in as him.
+
+  db.insert(schema.bookmarks)
+    .values([
+      { userId: liam.id, lessonId: course1LessonIds[1], createdAt: daysAgo(7) },
+      { userId: liam.id, lessonId: course1LessonIds[3], createdAt: daysAgo(5) },
+    ])
+    .run();
+  db.insert(schema.notes)
+    .values({
+      userId: liam.id,
+      lessonId: course1LessonIds[1],
+      body: "Come back to this before the quiz.\nThe second example is the one that clicked.",
+      createdAt: daysAgo(7),
+      updatedAt: daysAgo(6),
+    })
+    .run();
+
   // ─── Marta's Refund Request ───
   // A Team Licence with no Claimed Seats, so a Platform Admin can approve it.
   // Its Seats are on hold while the request is open.
@@ -2849,6 +2868,9 @@ This course is still in draft while the cluster examples are rewritten against t
   console.log(`  Enrollments: ${countRows(schema.enrollments)}`);
   console.log(`  Course ratings: ${countRows(schema.courseRatings)}`);
   console.log(`  Lesson comments: ${countRows(schema.comments)}`);
+  console.log(
+    `  Bookmarks: ${countRows(schema.bookmarks)}, notes: ${countRows(schema.notes)}`
+  );
   console.log(
     `  Lesson progress: ${countRows(schema.lessonProgress)} (${countRows(schema.lessonProgress, eq(schema.lessonProgress.status, LessonProgressStatus.Completed))} completed)`
   );
