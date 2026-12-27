@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { createTestDb, seedBaseData } from "~/test/setup";
 import * as schema from "~/db/schema";
-import { getNote, listNotes, MAX_NOTE_LENGTH, saveNote } from "./notes.server";
+import { getNote, listNotes, saveNote } from "./notes.server";
+import { MAX_NOTE_LENGTH } from "./notes";
 
 const NOW = new Date(2026, 9, 6, 12, 0, 0);
 const LATER = new Date(2026, 9, 6, 13, 0, 0);

@@ -1,6 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
 import { courses, lessons, modules, notes } from "~/db/schema";
 import type { Db } from "~/lib/comments.server";
+import { MAX_NOTE_LENGTH } from "~/lib/notes";
 
 // ─── Notes ───
 // A Student's own writing about a Lesson, private to the Student who wrote
@@ -9,8 +10,6 @@ import type { Db } from "~/lib/comments.server";
 //
 // Every function takes the database first, so tests can hand in an in-memory
 // one. Callers check that the Student may see the Lesson before calling.
-
-export const MAX_NOTE_LENGTH = 5000;
 
 type Note = typeof notes.$inferSelect;
 
